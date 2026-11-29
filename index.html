@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Interaktif Pendidikan Pancasila Kelas 4 SD (SAS I)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 45%, #fef9c3 100%);
+      min-height: 100vh;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #93c5fd;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="text-slate-800 flex flex-col min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-white/95 backdrop-blur border-b border-sky-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-blue-600 text-white font-extrabold flex items-center justify-center text-xl shrink-0 shadow">
+          🇮🇩
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-extrabold text-sm sm:text-base md:text-lg text-slate-900 truncate">
+            Kuis Pendidikan Pancasila • Kelas 4 SD
+          </h1>
+          <p class="text-xs text-slate-500 truncate">Latihan SAS I (40 Soal Lengkap)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="headerStudentBadge" class="hidden sm:flex items-center gap-1.5 bg-sky-50 border border-sky-200 text-sky-900 px-3 py-1.5 rounded-full text-xs font-bold">
+          <span>👤</span>
+          <span id="headerStudentName">Siswa</span>
+        </div>
+        <div id="headerScoreBadge" class="hidden items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-1.5 rounded-full text-xs font-extrabold">
+          <span>⭐ Skor:</span>
+          <span id="headerScoreValue">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl w-full mx-auto px-4 py-6 flex-grow">
+
+    <!-- LAYAR 1: WELCOMING & FORM NAMA -->
+    <section id="welcomeScreen" class="bg-white rounded-3xl p-6 sm:p-8 md:p-10 shadow-xl border border-sky-100">
+      <div class="max-w-2xl mx-auto text-center">
+        <span class="inline-block bg-amber-100 text-amber-800 border border-amber-200 text-xs font-extrabold px-3.5 py-1 rounded-full mb-3">
+          🌟 BELAJAR SERU & INTERAKTIF
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">
+          Latihan SAS I Pendidikan Pancasila
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mb-6 leading-relaxed">
+          Kerjakan seluruh <strong>40 soal</strong> sesuai materi di kelas. Setiap soal dilengkapi pembahasan agar kamu langsung tahu alasan jawaban benar atau salah!
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7 text-left">
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3">
+            <div class="text-[11px] font-bold text-sky-700">BAGIAN I</div>
+            <div class="text-sm font-extrabold text-slate-900">20 Pilihan Ganda</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3">
+            <div class="text-[11px] font-bold text-amber-700">BAGIAN II</div>
+            <div class="text-sm font-extrabold text-slate-900">5 PG Kompleks</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+            <div class="text-[11px] font-bold text-emerald-700">BAGIAN III</div>
+            <div class="text-sm font-extrabold text-slate-900">10 Isian Singkat</div>
+          </div>
+          <div class="bg-purple-50 border border-purple-200 rounded-2xl p-3">
+            <div class="text-[11px] font-bold text-purple-700">BAGIAN IV</div>
+            <div class="text-sm font-extrabold text-slate-900">5 Soal Uraian</div>
+          </div>
+        </div>
+
+        <form id="startForm" class="space-y-4 text-left max-w-md mx-auto">
+          <div>
+            <label for="studentNameInput" class="block text-xs font-extrabold text-slate-700 mb-1.5">
+              Nama Lengkap Kamu
+            </label>
+            <input
+              type="text"
+              id="studentNameInput"
+              required
+              placeholder="Contoh: Amanda Putri"
+              class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none text-sm sm:text-base font-semibold text-slate-800"
+            />
+          </div>
+          <div id="nameWarning" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl">
+            Silakan tulis namamu terlebih dahulu sebelum memulai kuis ya!
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-lg shadow-blue-200 transition text-sm sm:text-base cursor-pointer"
+          >
+            🚀 Mulai Kerjakan Kuis
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- LAYAR 2: KUIS BERJALAN -->
+    <section id="quizScreen" class="hidden space-y-4">
+      <!-- Progress & Grid Bar -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-sky-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex-grow">
+          <div class="flex items-center justify-between text-xs font-extrabold text-slate-600 mb-1.5">
+            <span id="categoryLabel">I. Pilihan Ganda</span>
+            <span id="progressCounter">Soal 1 dari 40</span>
+          </div>
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+            <div id="progressFill" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 2.5%;"></div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="openGridBtn"
+          class="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-extrabold flex items-center justify-center gap-1.5 self-end sm:self-auto cursor-pointer"
+        >
+          <span>🔢</span>
+          <span>Grid Soal (1–40)</span>
+        </button>
+      </div>
+
+      <!-- Kartu Soal -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 md:p-8 shadow-xl border border-sky-100">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold">
+            Nomor <span id="questionNumberText">1</span>
+          </span>
+          <span id="questionTypeText" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
+            Pilihan Ganda
+          </span>
+        </div>
+
+        <h2 id="questionPrompt" class="text-base sm:text-lg md:text-xl font-extrabold text-slate-900 leading-relaxed whitespace-pre-line mb-5"></h2>
+
+        <!-- Tempat Pilihan / Input Jawaban -->
+        <div id="answerArea" class="space-y-3 mb-6"></div>
+
+        <!-- Area Pembahasan Langsung -->
+        <div id="feedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border mb-6"></div>
+
+        <!-- Tombol Navigasi & Cek -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <button
+            type="button"
+            id="prevBtn"
+            class="px-4 py-2.5 rounded-xl border-2 border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-extrabold text-slate-700 cursor-pointer"
+          >
+            ← Sebelumnya
+          </button>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="checkBtn"
+              class="px-4 sm:px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-white text-xs sm:text-sm font-extrabold shadow cursor-pointer"
+            >
+              🔍 Cek Jawaban & Pembahasan
+            </button>
+
+            <button
+              type="button"
+              id="nextBtn"
+              class="px-4 sm:px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-xs sm:text-sm font-extrabold shadow cursor-pointer"
+            >
+              Selanjutnya →
+            </button>
+
+            <button
+              type="button"
+              id="finishBtn"
+              class="hidden px-4 sm:px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-xs sm:text-sm font-extrabold shadow cursor-pointer"
+            >
+              🎉 Selesai & Lihat Rekap
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYAR 3: REKAP HASIL AKHIR -->
+    <section id="resultScreen" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-sky-100 text-center">
+        <span class="inline-block bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">
+          🏆 REKAP HASIL KUIS
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1">
+          Hebat, <span id="resultName" class="text-blue-600"></span>!
+        </h2>
+        <p id="resultMessage" class="text-sm text-slate-600 mb-6"></p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-6">
+          <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-blue-700">SKOR OTOMATIS (NO. 1–35)</div>
+            <div id="resultScorePoints" class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-1">0 / 35</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-emerald-700">PERSENTASE</div>
+            <div id="resultPercent" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-1">0%</div>
+          </div>
+          <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-purple-700">SOAL URAIAN (NO. 36–40)</div>
+            <div class="text-xl sm:text-2xl font-extrabold text-purple-900 mt-1">5 Soal</div>
+            <div class="text-[11px] text-purple-700 font-semibold">Cek kunci di bawah</div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="restartBtn"
+          class="px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm sm:text-base font-extrabold shadow-lg shadow-blue-200 cursor-pointer"
+        >
+          🔄 Ulangi Kuis dari Awal
+        </button>
+      </div>
+
+      <!-- Rekap Lengkap 40 Soal -->
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border border-sky-100">
+        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-4">
+          📖 Pembahasan Lengkap Seluruh Soal (Nomor 1–40)
+        </h3>
+        <div id="fullSummaryList" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL GRID NOMOR SOAL -->
+  <div id="gridModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-100">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-extrabold text-slate-900 text-base">Pilih Nomor Soal (1–40)</h3>
+        <button type="button" id="closeGridBtn" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-extrabold text-slate-600 cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <div class="flex flex-wrap gap-3 text-xs font-bold text-slate-600 mb-3">
+        <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-blue-600 inline-block"></span> Sudah Dijawab</span>
+        <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span> Belum Dijawab</span>
+      </div>
+      <div id="gridButtonsBox" class="grid grid-cols-5 sm:grid-cols-8 gap-2 max-h-72 overflow-y-auto custom-scroll p-1"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-sky-100 py-3 px-4 text-center text-xs text-slate-500 font-semibold">
+    Latihan SAS I Pendidikan Pancasila Kelas 4 SD • Lengkap 40 Soal & Pembahasan
+  </footer>
+
+  <script>
+    /**
+     * Seluruh 40 soal diambil langsung dari dokumen:
+     * LATIHAN SOAL SAS I PENDIDIKAN PANCASILA KELAS 4 SD
+     */
+    const QUESTIONS = [
+      // ==================== I. PILIHAN GANDA (1-20) ====================
+      {
+        id: 1,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Suku Jawa memiliki bahasa daerah Jawa, pakaian adat kebaya, dan tarian tradisional seperti Tari Gambyong. Contoh tersebut menunjukkan adanya keragaman ....',
+        options: [
+          'A. agama dan kepercayaan',
+          'B. budaya daerah',
+          'C. jenis pekerjaan',
+          'D. bentuk rumah'
+        ],
+        correctIndex: 1,
+        optionNotes: [
+          'A salah, karena soal tidak membahas perbedaan agama.',
+          'B benar, karena bahasa, pakaian adat, dan tarian merupakan bagian dari budaya daerah.',
+          'C salah, karena tidak membahas pekerjaan.',
+          'D salah, karena tidak membahas bentuk rumah.'
+        ],
+        closingNote: 'Ingat: Bahasa daerah, pakaian adat, dan tarian tradisional merupakan contoh keragaman budaya.'
+      },
+      {
+        id: 2,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Perhatikan beberapa pekerjaan berikut!\n1. Petani padi bekerja di sawah.\n2. Petani garam bekerja menghasilkan garam.\n3. Pengusaha menjalankan kegiatan usaha.\nKetiga pekerjaan tersebut menunjukkan keragaman ....',
+        options: [
+          'A. bahasa daerah',
+          'B. pakaian adat',
+          'C. mata pencaharian',
+          'D. bentuk rumah adat'
+        ],
+        correctIndex: 2,
+        optionNotes: [
+          'A salah, karena tidak membahas bahasa.',
+          'B salah, karena tidak membahas pakaian.',
+          'C benar, karena petani padi, petani garam, dan pengusaha merupakan jenis pekerjaan yang berbeda.',
+          'D salah, karena tidak membahas rumah adat.'
+        ],
+        closingNote: 'Ingat: Mata pencaharian adalah pekerjaan yang dilakukan seseorang untuk memenuhi kebutuhan hidup.'
+      },
+      {
+        id: 3,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Rani memiliki kulit sawo matang dan rambut hitam lurus. Sementara itu, temannya memiliki kulit lebih terang dan rambut keriting. Perbedaan tersebut merupakan keragaman ....',
+        options: [
+          'A. fisik',
+          'B. pekerjaan',
+          'C. bahasa',
+          'D. tarian'
+        ],
+        correctIndex: 0,
+        optionNotes: [
+          'A benar, karena warna kulit dan bentuk rambut termasuk ciri-ciri fisik manusia.',
+          'B salah, karena tidak membahas pekerjaan.',
+          'C salah, karena tidak membahas bahasa.',
+          'D salah, karena tidak membahas tarian.'
+        ],
+        closingNote: 'Ingat: Keragaman fisik dapat berupa perbedaan warna kulit, bentuk rambut, dan bentuk tubuh.'
+      },
+      {
+        id: 4,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Budi dan teman-temannya berasal dari daerah yang berbeda. Mereka memiliki lagu daerah yang berbeda pula. Sikap yang sebaiknya dilakukan Budi adalah ....',
+        options: [
+          'A. mengejek lagu daerah temannya',
+          'B. hanya menyukai lagu dari daerah sendiri',
+          'C. menghargai dan mau mengenal lagu daerah lain',
+          'D. melarang teman menyanyikan lagu daerahnya'
+        ],
+        correctIndex: 2,
+        optionNotes: [
+          'A salah, karena mengejek lagu daerah berarti tidak menghargai budaya.',
+          'B salah, karena kita tidak boleh merendahkan budaya daerah lain.',
+          'C benar, karena mengenal dan menghargai budaya lain menunjukkan sikap toleransi.',
+          'D salah, karena setiap daerah berhak melestarikan budayanya.'
+        ],
+        closingNote: 'Ingat: Kita harus menghargai budaya daerah lain meskipun berbeda dengan budaya sendiri.'
+      },
+      {
+        id: 5,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Siswa kelas 4 menampilkan tarian tradisional dari berbagai daerah saat acara sekolah. Mereka menonton penampilan teman dengan tertib dan memberikan tepuk tangan. Sikap tersebut menunjukkan ....',
+        options: [
+          'A. persaingan antardaerah',
+          'B. menghargai keragaman budaya',
+          'C. menganggap budaya sendiri paling baik',
+          'D. tidak peduli terhadap budaya lain'
+        ],
+        correctIndex: 1,
+        optionNotes: [
+          'A salah, karena kegiatan tersebut bukan untuk bersaing.',
+          'B benar, karena menonton dengan tertib dan memberikan tepuk tangan merupakan bentuk penghargaan.',
+          'C salah, karena semua budaya daerah memiliki nilai yang patut dihargai.',
+          'D salah, karena siswa menunjukkan kepedulian terhadap budaya lain.'
+        ],
+        closingNote: 'Ingat: Menghargai budaya dapat dilakukan dengan menonton pertunjukan secara tertib dan memberikan apresiasi.'
+      },
+      {
+        id: 6,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Kepala desa dibantu oleh beberapa perangkat desa dalam menjalankan pemerintahan. Salah satu perangkat desa yang membantu mengurus administrasi dan pelayanan masyarakat adalah ....',
+        options: [
+          'A. dokter',
+          'B. guru',
+          'C. sekretaris desa',
+          'D. pedagang'
+        ],
+        correctIndex: 2,
+        optionNotes: [
+          'A salah, karena dokter bertugas memberikan pelayanan kesehatan.',
+          'B salah, karena guru bertugas mendidik siswa.',
+          'C benar, karena sekretaris desa merupakan perangkat desa yang membantu kepala desa dalam urusan administrasi pemerintahan.',
+          'D salah, karena pedagang menjalankan kegiatan jual beli.'
+        ],
+        closingNote: 'Ingat: Kepala desa dibantu perangkat desa dalam menjalankan pemerintahan.'
+      },
+      {
+        id: 7,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Pemimpin pemerintahan di wilayah kelurahan disebut ....',
+        options: [
+          'A. kepala desa',
+          'B. lurah',
+          'C. camat',
+          'D. gubernur'
+        ],
+        correctIndex: 1,
+        optionNotes: [
+          'A salah, karena kepala desa memimpin wilayah desa.',
+          'B benar, karena lurah merupakan pemimpin pemerintahan kelurahan.',
+          'C salah, karena camat memimpin kecamatan.',
+          'D salah, karena gubernur memimpin provinsi.'
+        ],
+        closingNote: 'Ingat: Lurah memimpin kelurahan, sedangkan kepala desa memimpin desa.'
+      },
+      {
+        id: 8,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Di sekitar rumah terdapat kantor kelurahan, puskesmas, dan taman umum. Agar dapat mengenal lingkungan tempat tinggal, sebaiknya kita ....',
+        options: [
+          'A. mengamati fasilitas yang ada dan mengetahui kegunaannya',
+          'B. menghindari semua fasilitas umum',
+          'C. merusak fasilitas yang tidak digunakan',
+          'D. hanya bermain di rumah'
+        ],
+        correctIndex: 0,
+        optionNotes: [
+          'A benar, karena mengenal lingkungan dapat dilakukan dengan mengamati tempat dan fasilitas di sekitarnya.',
+          'B salah, karena fasilitas umum dibutuhkan masyarakat.',
+          'C salah, karena fasilitas umum harus dijaga.',
+          'D salah, karena mengenal lingkungan tidak hanya dilakukan dengan berada di rumah.'
+        ],
+        closingNote: 'Ingat: Fasilitas umum adalah tempat atau sarana yang digunakan masyarakat untuk memenuhi kebutuhan bersama.'
+      },
+      {
+        id: 9,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Contoh aturan yang berlaku di lingkungan rumah adalah ....',
+        options: [
+          'A. datang ke sekolah tepat waktu',
+          'B. memakai seragam sekolah',
+          'C. membantu merapikan rumah',
+          'D. mengikuti upacara bendera'
+        ],
+        correctIndex: 2,
+        optionNotes: [
+          'A salah, karena datang tepat waktu merupakan aturan sekolah.',
+          'B salah, karena memakai seragam merupakan aturan sekolah.',
+          'C benar, karena membantu merapikan rumah merupakan contoh aturan atau kebiasaan baik di rumah.',
+          'D salah, karena upacara bendera merupakan kegiatan di sekolah.'
+        ],
+        closingNote: 'Ingat: Setiap lingkungan memiliki aturan yang harus dipatuhi.'
+      },
+      {
+        id: 10,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Berikut ini yang merupakan contoh aturan di lingkungan sekolah adalah ....',
+        options: [
+          'A. membantu orang tua memasak',
+          'B. membuang sampah pada tempatnya di sekolah',
+          'C. tidur tepat waktu di rumah',
+          'D. membersihkan halaman rumah'
+        ],
+        correctIndex: 1,
+        optionNotes: [
+          'A salah, karena memasak bersama orang tua merupakan kegiatan di rumah.',
+          'B benar, karena membuang sampah pada tempatnya merupakan aturan menjaga kebersihan sekolah.',
+          'C salah, karena tidur tepat waktu merupakan kebiasaan di rumah.',
+          'D salah, karena membersihkan halaman rumah merupakan kegiatan di rumah.'
+        ],
+        closingNote: 'Ingat: Aturan sekolah dibuat agar kegiatan belajar berjalan tertib dan nyaman.'
+      },
+      {
+        id: 11,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Warga sepakat membuang sampah pada tempatnya agar lingkungan tetap bersih. Tujuan dibuatnya aturan tersebut adalah ....',
+        options: [
+          'A. membuat warga kesulitan',
+          'B. menjaga kebersihan dan kesehatan lingkungan',
+          'C. membatasi kegiatan warga',
+          'D. membuat lingkungan menjadi kotor'
+        ],
+        correctIndex: 1,
+        optionNotes: [
+          'A salah, karena aturan bukan dibuat untuk menyulitkan warga.',
+          'B benar, karena membuang sampah pada tempatnya dapat mencegah lingkungan kotor dan mengurangi risiko penyakit.',
+          'C salah, karena aturan tersebut bertujuan menjaga lingkungan, bukan membatasi kegiatan.',
+          'D salah, karena aturan justru membuat lingkungan lebih bersih.'
+        ],
+        closingNote: 'Ingat: Aturan dibuat untuk menciptakan ketertiban, keamanan, dan kenyamanan.'
+      },
+      {
+        id: 12,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Setiap siswa diminta mengantre saat membeli makanan di kantin. Dampak positif dari menaati aturan tersebut adalah ....',
+        options: [
+          'A. siswa saling berebut makanan',
+          'B. suasana kantin menjadi tertib',
+          'C. siswa dapat menyerobot antrean',
+          'D. siswa menjadi sulit membeli makanan'
+        ],
+        correctIndex: 1,
+        optionNotes: [
+          'A salah, karena antrean mencegah siswa berebut.',
+          'B benar, karena antre membuat siswa mendapatkan giliran dengan teratur.',
+          'C salah, karena menyerobot antrean berarti melanggar aturan.',
+          'D salah, karena antre justru membantu kegiatan jual beli berjalan tertib.'
+        ],
+        closingNote: 'Ingat: Menaati aturan memberikan manfaat bagi diri sendiri dan orang lain.'
+      },
+      {
+        id: 13,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Sekolah memiliki aturan bahwa siswa harus berjalan tertib di koridor. Jika siswa berlari dan saling mendorong, akibat yang mungkin terjadi adalah ....',
+        options: [
+          'A. kegiatan belajar menjadi lebih nyaman',
+          'B. koridor menjadi lebih bersih',
+          'C. siswa dapat terjatuh dan terluka',
+          'D. semua siswa merasa aman'
+        ],
+        correctIndex: 2,
+        optionNotes: [
+          'A salah, karena berlari dan mendorong dapat mengganggu kenyamanan.',
+          'B salah, karena berlari tidak membuat koridor bersih.',
+          'C benar, karena berlari dan saling mendorong dapat menyebabkan kecelakaan.',
+          'D salah, karena perilaku tersebut justru membahayakan siswa.'
+        ],
+        closingNote: 'Ingat: Aturan dibuat untuk menjaga keselamatan bersama.'
+      },
+      {
+        id: 14,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Setiap anak memiliki kesempatan untuk mengikuti pelajaran di kelas. Kesempatan tersebut termasuk ....',
+        options: [
+          'A. hak siswa',
+          'B. kewajiban siswa',
+          'C. hukuman siswa',
+          'D. larangan siswa'
+        ],
+        correctIndex: 0,
+        optionNotes: [
+          'A benar, karena setiap siswa berhak mendapatkan kesempatan belajar.',
+          'B salah, karena kewajiban merupakan sesuatu yang harus dilakukan.',
+          'C salah, karena kesempatan belajar bukan hukuman.',
+          'D salah, karena belajar bukan larangan.'
+        ],
+        closingNote: 'Ingat: Hak adalah sesuatu yang seharusnya kita terima atau dapatkan.'
+      },
+      {
+        id: 15,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Berikut ini yang merupakan kewajiban siswa di sekolah adalah ....',
+        options: [
+          'A. mendapatkan pelajaran dari guru',
+          'B. menggunakan fasilitas sekolah',
+          'C. mendapatkan perlindungan',
+          'D. menaati tata tertib sekolah'
+        ],
+        correctIndex: 3,
+        optionNotes: [
+          'A salah, karena mendapatkan pelajaran merupakan hak.',
+          'B salah, karena menggunakan fasilitas sekolah merupakan hak yang harus disertai tanggung jawab.',
+          'C salah, karena mendapatkan perlindungan merupakan hak.',
+          'D benar, karena menaati tata tertib merupakan kewajiban siswa.'
+        ],
+        closingNote: 'Ingat: Siswa memiliki hak dan kewajiban yang harus dilaksanakan secara seimbang.'
+      },
+      {
+        id: 16,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Warga akan membuat jadwal ronda malam. Sebelum jadwal ditetapkan, mereka berkumpul untuk menyampaikan pendapat dan berdiskusi. Cara membuat aturan tersebut disebut ....',
+        options: [
+          'A. persaingan',
+          'B. musyawarah',
+          'C. pertengkaran',
+          'D. perintah sepihak'
+        ],
+        correctIndex: 1,
+        optionNotes: [
+          'A salah, karena persaingan bertujuan untuk memperoleh kemenangan.',
+          'B benar, karena musyawarah dilakukan dengan berdiskusi dan menyampaikan pendapat untuk mencapai kesepakatan.',
+          'C salah, karena pertengkaran tidak menyelesaikan masalah dengan baik.',
+          'D salah, karena keputusan sepihak tidak melibatkan pendapat bersama.'
+        ],
+        closingNote: 'Ingat: Musyawarah mengajarkan kita untuk menghargai pendapat orang lain.'
+      },
+      {
+        id: 17,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Di lingkungan tempat tinggal terdapat gedung Puskesmas. Fungsi utama Puskesmas bagi masyarakat adalah ....',
+        options: [
+          'A. tempat membeli pakaian',
+          'B. tempat mendapatkan pelayanan kesehatan',
+          'C. tempat belajar membaca',
+          'D. tempat mengurus surat kendaraan'
+        ],
+        correctIndex: 1,
+        optionNotes: [
+          'A salah, karena membeli pakaian dilakukan di toko pakaian.',
+          'B benar, karena Puskesmas memberikan pelayanan kesehatan kepada masyarakat.',
+          'C salah, karena belajar membaca dilakukan di sekolah atau tempat belajar.',
+          'D salah, karena Puskesmas bukan tempat mengurus kendaraan.'
+        ],
+        closingNote: 'Ingat: Puskesmas merupakan fasilitas umum di bidang kesehatan.'
+      },
+      {
+        id: 18,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Dika memiliki warna kulit yang berbeda dengan beberapa temannya. Sikap yang tepat terhadap Dika adalah ....',
+        options: [
+          'A. menjauhinya',
+          'B. mengejek warna kulitnya',
+          'C. berteman dan menghargainya',
+          'D. melarangnya bermain bersama'
+        ],
+        correctIndex: 2,
+        optionNotes: [
+          'A salah, karena menjauhi teman hanya karena warna kulit merupakan sikap tidak baik.',
+          'B salah, karena mengejek dapat menyakiti perasaan orang lain.',
+          'C benar, karena semua orang harus dihargai meskipun memiliki perbedaan fisik.',
+          'D salah, karena setiap anak berhak berteman dan bermain bersama.'
+        ],
+        closingNote: 'Ingat: Perbedaan fisik bukan alasan untuk membeda-bedakan teman.'
+      },
+      {
+        id: 19,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Saat membuat aturan kelas, beberapa siswa memiliki pendapat yang berbeda. Sikap yang sebaiknya dilakukan adalah ....',
+        options: [
+          'A. memaksakan pendapat sendiri',
+          'B. mendengarkan dan menghargai pendapat teman',
+          'C. meninggalkan diskusi',
+          'D. marah kepada teman yang berbeda pendapat'
+        ],
+        correctIndex: 1,
+        optionNotes: [
+          'A salah, karena memaksakan pendapat tidak mencerminkan musyawarah.',
+          'B benar, karena setiap orang berhak menyampaikan pendapat dan harus saling menghargai.',
+          'C salah, karena meninggalkan diskusi bukan cara menyelesaikan perbedaan.',
+          'D salah, karena marah tidak menyelesaikan masalah.'
+        ],
+        closingNote: 'Ingat: Dalam musyawarah, kita harus mendengarkan, menghargai, dan tidak memaksakan kehendak.'
+      },
+      {
+        id: 20,
+        section: 'I. Pilihan Ganda',
+        type: 'pg',
+        prompt: 'Andi meminjam buku dari perpustakaan sekolah. Sebagai peminjam, kewajiban Andi adalah ....',
+        options: [
+          'A. mencoret-coret buku',
+          'B. membawa pulang buku tanpa izin',
+          'C. menjaga buku dan mengembalikannya tepat waktu',
+          'D. memberikan buku kepada orang lain tanpa izin'
+        ],
+        correctIndex: 2,
+        optionNotes: [
+          'A salah, karena mencoret-coret buku dapat merusak barang milik sekolah.',
+          'B salah, karena meminjam buku harus sesuai aturan perpustakaan.',
+          'C benar, karena peminjam berkewajiban menjaga buku agar tidak rusak dan mengembalikannya sesuai waktu yang ditentukan.',
+          'D salah, karena buku yang dipinjam tidak boleh diberikan kepada orang lain tanpa izin.'
+        ],
+        closingNote: 'Ingat: Meminjam barang berarti kita memiliki kewajiban untuk menjaga dan mengembalikannya.'
+      },
+
+      // ==================== II. PILIHAN GANDA KOMPLEKS (21-25) ====================
+      {
+        id: 21,
+        section: 'II. Pilihan Ganda Kompleks',
+        type: 'pgk',
+        prompt: 'Indonesia memiliki beragam budaya. Berikut ini yang termasuk contoh keragaman budaya masyarakat Indonesia adalah .... (Boleh memilih lebih dari satu)',
+        options: [
+          'A. bahasa daerah',
+          'B. pakaian adat',
+          'C. tarian tradisional',
+          'D. tinggi badan',
+          'E. warna kulit'
+        ],
+        correctIndices: [0, 1, 2],
+        optionNotes: [
+          'A benar: Bahasa daerah merupakan bagian dari budaya.',
+          'B benar: Pakaian adat menunjukkan identitas budaya suatu daerah.',
+          'C benar: Tarian tradisional merupakan kesenian daerah.',
+          'D salah: Tinggi badan merupakan keragaman fisik.',
+          'E salah: Warna kulit merupakan keragaman fisik.'
+        ],
+        closingNote: 'Kesimpulan: Keragaman budaya meliputi bahasa daerah, pakaian adat, dan tarian tradisional.'
+      },
+      {
+        id: 22,
+        section: 'II. Pilihan Ganda Kompleks',
+        type: 'pgk',
+        prompt: 'Siti memakai pakaian adat daerahnya saat acara budaya di sekolah. Sikap yang tepat dilakukan oleh teman-temannya adalah .... (Boleh memilih lebih dari satu)',
+        options: [
+          'A. memuji pakaian adat Siti dengan sopan',
+          'B. mengejek pakaian yang dikenakan Siti',
+          'C. bertanya dengan sopan tentang pakaian adat tersebut',
+          'D. menghargai perbedaan pakaian adat',
+          'E. meminta Siti mengganti pakaiannya karena berbeda'
+        ],
+        correctIndices: [0, 2, 3],
+        optionNotes: [
+          'A benar: Memuji dengan sopan menunjukkan sikap menghargai.',
+          'B salah: Mengejek merupakan perilaku tidak menghormati orang lain.',
+          'C benar: Bertanya dengan sopan menunjukkan rasa ingin tahu dan menghargai budaya.',
+          'D benar: Menghargai perbedaan merupakan sikap toleransi.',
+          'E salah: Memaksa teman mengganti pakaian adatnya merupakan tindakan tidak menghargai.'
+        ],
+        closingNote: 'Kesimpulan: Kita harus menghargai pakaian adat teman meskipun berbeda dengan pakaian adat daerah sendiri.'
+      },
+      {
+        id: 23,
+        section: 'II. Pilihan Ganda Kompleks',
+        type: 'pgk',
+        prompt: 'Perhatikan pernyataan berikut! Pernyataan yang benar adalah .... (Boleh memilih lebih dari satu)',
+        options: [
+          'A. Kepala desa memimpin pemerintahan desa.',
+          'B. Lurah memimpin pemerintahan kelurahan.',
+          'C. Kepala desa disebut gubernur.',
+          'D. Lurah bertugas membantu penyelenggaraan pemerintahan kelurahan.',
+          'E. Camat adalah pemimpin pemerintahan kelurahan.'
+        ],
+        correctIndices: [0, 1, 3],
+        optionNotes: [
+          'A benar: Kepala desa memimpin pemerintahan desa.',
+          'B benar: Lurah memimpin pemerintahan kelurahan.',
+          'C salah: Gubernur merupakan pemimpin pemerintahan provinsi.',
+          'D benar: Lurah menjalankan tugas pemerintahan dan pelayanan masyarakat di kelurahan.',
+          'E salah: Camat memimpin wilayah kecamatan.'
+        ],
+        closingNote: 'Kesimpulan: Setiap wilayah pemerintahan memiliki pemimpin yang berbeda sesuai tingkat wilayahnya.'
+      },
+      {
+        id: 24,
+        section: 'II. Pilihan Ganda Kompleks',
+        type: 'pgk',
+        prompt: 'Perhatikan beberapa perilaku berikut! Perilaku yang sesuai dengan aturan dan kebiasaan baik di lingkungan rumah adalah .... (Boleh memilih lebih dari satu)',
+        options: [
+          'A. Membuang sampah pada tempatnya di rumah.',
+          'B. Merapikan tempat tidur setelah bangun tidur.',
+          'C. Mencoret-coret dinding rumah.',
+          'D. Membantu menjaga kebersihan halaman.',
+          'E. Membiarkan keran air terus mengalir setelah digunakan.'
+        ],
+        correctIndices: [0, 1, 3],
+        optionNotes: [
+          'A benar: Membuang sampah pada tempatnya menjaga kebersihan rumah.',
+          'B benar: Merapikan tempat tidur merupakan kebiasaan disiplin.',
+          'C salah: Mencoret-coret dinding dapat merusak rumah.',
+          'D benar: Menjaga kebersihan halaman membuat lingkungan nyaman.',
+          'E salah: Membiarkan keran mengalir menyebabkan pemborosan air.'
+        ],
+        closingNote: 'Kesimpulan: Aturan di rumah membantu seluruh anggota keluarga hidup bersih, tertib, dan bertanggung jawab.'
+      },
+      {
+        id: 25,
+        section: 'II. Pilihan Ganda Kompleks',
+        type: 'pgk',
+        prompt: 'Perhatikan kegiatan siswa berikut! Perilaku yang menunjukkan pelaksanaan hak dan kewajiban secara seimbang adalah .... (Boleh memilih lebih dari satu)',
+        options: [
+          'A. Belajar dengan rajin dan mengerjakan tugas.',
+          'B. Mendapatkan penjelasan pelajaran dari guru.',
+          'C. Merusak meja dan kursi sekolah.',
+          'D. Menjaga kebersihan ruang kelas.',
+          'E. Menggunakan fasilitas sekolah dengan bertanggung jawab.'
+        ],
+        correctIndices: [0, 1, 3, 4],
+        optionNotes: [
+          'A benar: Belajar dan mengerjakan tugas merupakan kewajiban siswa.',
+          'B benar: Mendapatkan penjelasan dari guru merupakan hak siswa.',
+          'C salah: Merusak meja dan kursi merupakan tindakan tidak bertanggung jawab.',
+          'D benar: Menjaga kebersihan kelas merupakan kewajiban siswa.',
+          'E benar: Menggunakan fasilitas sekolah dengan bertanggung jawab merupakan bentuk pelaksanaan hak sekaligus kewajiban untuk menjaga fasilitas.'
+        ],
+        closingNote: 'Kesimpulan: Hak dan kewajiban harus dilaksanakan secara seimbang. Kita tidak hanya menerima hak, tetapi juga harus menjalankan kewajiban.'
+      },
+
+      // ==================== III. ISIAN SINGKAT (26-35) ====================
+      {
+        id: 26,
+        section: 'III. Isian Singkat',
+        type: 'isian',
+        prompt: 'Bahasa daerah, tarian tradisional, dan pakaian adat merupakan contoh keragaman ....',
+        keyDisplay: 'Budaya',
+        acceptedAnswers: ['budaya', 'kebudayaan', 'budaya daerah'],
+        explanation: 'Bahasa daerah, tarian, dan pakaian adat merupakan bagian dari kebudayaan.',
+        closingNote: 'Umpan balik: Jika jawabanmu sesuai dengan kunci, berarti kamu sudah memahami konsep keragaman budaya.'
+      },
+      {
+        id: 27,
+        section: 'III. Isian Singkat',
+        type: 'isian',
+        prompt: 'Orang yang pekerjaannya menangkap ikan di laut disebut ....',
+        keyDisplay: 'Nelayan',
+        acceptedAnswers: ['nelayan'],
+        explanation: 'Nelayan adalah orang yang bekerja menangkap ikan di laut.',
+        closingNote: 'Umpan balik: Perhatikan kembali kata kunci "menangkap ikan di laut".'
+      },
+      {
+        id: 28,
+        section: 'III. Isian Singkat',
+        type: 'isian',
+        prompt: 'Pemimpin pemerintahan di wilayah kelurahan disebut ....',
+        keyDisplay: 'Lurah',
+        acceptedAnswers: ['lurah'],
+        explanation: 'Lurah merupakan pemimpin pemerintahan kelurahan.',
+        closingNote: 'Umpan balik: Wilayah kelurahan dipimpin oleh lurah, sedangkan desa dipimpin kepala desa.'
+      },
+      {
+        id: 29,
+        section: 'III. Isian Singkat',
+        type: 'isian',
+        prompt: 'Rumah adat Joglo berasal dari daerah ....',
+        keyDisplay: 'Jawa (Jawa Tengah)',
+        acceptedAnswers: ['jawa', 'jawa tengah', 'diy', 'daerah istimewa yogyakarta', 'yogyakarta'],
+        explanation: 'Rumah Joglo merupakan salah satu rumah adat masyarakat Jawa, khususnya dikenal dari Jawa Tengah.',
+        closingNote: 'Umpan balik: Jawaban Jawa atau Jawa Tengah dapat diterima.'
+      },
+      {
+        id: 30,
+        section: 'III. Isian Singkat',
+        type: 'isian',
+        prompt: 'Salah satu manfaat adanya aturan di lingkungan rumah adalah menciptakan kehidupan yang ....',
+        keyDisplay: 'Tertib / aman / nyaman',
+        acceptedAnswers: ['tertib', 'aman', 'nyaman', 'teratur', 'harmonis', 'damai', 'tentram'],
+        explanation: 'Aturan membantu anggota keluarga hidup teratur dan saling menghargai.',
+        closingNote: 'Umpan balik: Jawaban lain yang memiliki makna sama (seperti tertib, aman, atau nyaman) dapat diterima.'
+      },
+      {
+        id: 31,
+        section: 'III. Isian Singkat',
+        type: 'isian',
+        prompt: 'Sila Pancasila yang berkaitan dengan keadilan dan keseimbangan antara hak dan kewajiban adalah sila ke-....',
+        keyDisplay: 'Lima (V)',
+        acceptedAnswers: ['lima', 'v', '5', 'ke-5', 'kelima'],
+        explanation: 'Sila kelima mengajarkan keadilan bagi seluruh rakyat Indonesia.',
+        closingNote: 'Umpan balik: Sila kelima ("Keadilan Sosial bagi Seluruh Rakyat Indonesia") berkaitan erat dengan keadilan dan keseimbangan hak serta kewajiban.'
+      },
+      {
+        id: 32,
+        section: 'III. Isian Singkat',
+        type: 'isian',
+        prompt: 'Hak adalah sesuatu yang seharusnya kita ....',
+        keyDisplay: 'Terima / dapatkan',
+        acceptedAnswers: ['terima', 'dapatkan', 'peroleh', 'menerima', 'mendapatkan'],
+        explanation: 'Hak merupakan sesuatu yang seharusnya diterima atau didapatkan seseorang.',
+        closingNote: 'Umpan balik: Hak adalah hal yang semestinya kita terima.'
+      },
+      {
+        id: 33,
+        section: 'III. Isian Singkat',
+        type: 'isian',
+        prompt: 'Kewajiban adalah sesuatu yang harus kita lakukan dengan penuh ....',
+        keyDisplay: 'Tanggung jawab',
+        acceptedAnswers: ['tanggung jawab', 'tanggungjawab', 'kesadaran'],
+        explanation: 'Kewajiban harus dilakukan dengan penuh tanggung jawab.',
+        closingNote: 'Umpan balik: Kewajiban dilaksanakan dengan penuh tanggung jawab.'
+      },
+      {
+        id: 34,
+        section: 'III. Isian Singkat',
+        type: 'isian',
+        prompt: 'Jika semua warga menaati aturan menjaga kebersihan, lingkungan akan menjadi ....',
+        keyDisplay: 'Bersih dan sehat',
+        acceptedAnswers: ['bersih dan sehat', 'bersih', 'sehat', 'nyaman'],
+        explanation: 'Menaati aturan kebersihan membuat lingkungan lebih sehat dan nyaman.',
+        closingNote: 'Umpan balik: Jawaban lain yang memiliki makna sama (seperti bersih, sehat, atau nyaman) dapat diterima.'
+      },
+      {
+        id: 35,
+        section: 'III. Isian Singkat',
+        type: 'isian',
+        prompt: 'Agar dapat menggunakan fasilitas sekolah dengan baik, murid memiliki kewajiban untuk menjaga dan .... fasilitas tersebut.',
+        keyDisplay: 'Merawat',
+        acceptedAnswers: ['merawat', 'memelihara', 'menjaga'],
+        explanation: 'Fasilitas sekolah harus dijaga dan dirawat agar dapat digunakan dengan baik.',
+        closingNote: 'Umpan balik: Menjaga dan merawat fasilitas sekolah membantu fasilitas tetap awet digunakan bersama.'
+      },
+
+      // ==================== IV. URAIAN (36-40) ====================
+      {
+        id: 36,
+        section: 'IV. Soal Uraian',
+        type: 'uraian',
+        prompt: 'Indonesia memiliki masyarakat yang beragam.\nSebutkan tiga contoh keragaman identitas masyarakat Indonesia beserta masing-masing satu contohnya!',
+        keyDisplay: '1. Keragaman bahasa: Bahasa Jawa, Bahasa Sunda, dan Bahasa Batak.\n2. Keragaman pakaian adat: Kebaya, Baju Bodo, dan Ulos.\n3. Keragaman tarian: Tari Saman, Tari Pendet, dan Tari Gambyong.',
+        explanation: 'Indonesia memiliki banyak suku bangsa dan budaya. Setiap daerah mempunyai ciri khas masing-masing, seperti bahasa, pakaian adat, dan tarian tradisional.',
+        closingNote: 'Umpan balik: Tepat jika menyebutkan tiga jenis keragaman beserta contohnya; kurang lengkap jika tanpa contoh; perlu belajar lagi jika contoh tidak sesuai.'
+      },
+      {
+        id: 37,
+        section: 'IV. Soal Uraian',
+        type: 'uraian',
+        prompt: 'Edo berasal dari daerah yang memiliki bahasa daerah berbeda dengan teman-temannya. Saat berbicara menggunakan bahasa daerahnya, beberapa teman mengejek Edo.\nMenurutmu, apa yang sebaiknya dilakukan teman-teman Edo? Jelaskan alasanmu!',
+        keyDisplay: 'Teman-teman Edo sebaiknya tidak mengejek Edo. Mereka harus menghargai bahasa daerah yang digunakan Edo, berteman dengannya, dan tidak membeda-bedakan teman.\nAlasannya: setiap daerah memiliki bahasa yang berbeda, dan semua bahasa daerah merupakan kekayaan budaya Indonesia yang harus dihargai.',
+        explanation: 'Bahasa daerah merupakan bagian dari identitas budaya masyarakat. Mengejek bahasa daerah orang lain dapat menyakiti perasaan dan menimbulkan perselisihan.',
+        closingNote: 'Umpan balik: Tepat jika menyebutkan sikap tidak mengejek, menghargai, dan menerima perbedaan beserta alasannya.'
+      },
+      {
+        id: 38,
+        section: 'IV. Soal Uraian',
+        type: 'uraian',
+        prompt: 'Jelaskan dua perbedaan antara pemerintahan desa dan pemerintahan kelurahan!',
+        keyDisplay: '1. Desa dipimpin oleh kepala desa, sedangkan kelurahan dipimpin oleh lurah.\n2. Kepala desa dipilih melalui pemilihan kepala desa sesuai ketentuan, sedangkan lurah diangkat oleh pejabat yang berwenang sesuai peraturan.',
+        explanation: 'Desa dan kelurahan merupakan wilayah pemerintahan yang memiliki pemimpin dan tugas pelayanan masyarakat. Keduanya memiliki perbedaan dalam sistem kepemimpinan dan pengelolaannya.',
+        closingNote: 'Umpan balik: Tepat jika menyebutkan dua perbedaan yang benar; kurang lengkap jika hanya satu perbedaan; salah jika menyebut camat sebagai pemimpin desa/kelurahan.'
+      },
+      {
+        id: 39,
+        section: 'IV. Soal Uraian',
+        type: 'uraian',
+        prompt: 'Sebutkan satu contoh aturan yang berlaku di lingkungan masyarakat dan jelaskan akibat yang dapat terjadi jika aturan tersebut dilanggar!',
+        keyDisplay: 'Contoh aturan di lingkungan masyarakat adalah warga harus membuang sampah pada tempatnya.\nJika aturan dilanggar, lingkungan menjadi kotor, menimbulkan bau tidak sedap, dan dapat menyebabkan penyakit.',
+        explanation: 'Aturan masyarakat dibuat untuk menjaga ketertiban, kebersihan, keamanan, dan kenyamanan bersama. Setiap warga harus menaati aturan agar lingkungan tetap terjaga.',
+        closingNote: 'Umpan balik: Tepat jika menyebutkan satu aturan dan akibat jika aturan tersebut dilanggar.'
+      },
+      {
+        id: 40,
+        section: 'IV. Soal Uraian',
+        type: 'uraian',
+        prompt: 'Sila kelima Pancasila berbunyi "Keadilan Sosial bagi Seluruh Rakyat Indonesia".\nJelaskan hubungan sila kelima Pancasila dengan pelaksanaan hak dan kewajiban dalam kehidupan sehari-hari! Berikan dua contoh penerapannya!',
+        keyDisplay: 'Sila kelima Pancasila mengajarkan kita untuk bersikap adil kepada semua orang. Setiap orang berhak mendapatkan sesuatu sesuai haknya dan harus melaksanakan kewajibannya dengan penuh tanggung jawab.\nContoh penerapannya:\n1. Semua siswa mendapatkan kesempatan belajar yang sama dan wajib belajar dengan rajin.\n2. Semua siswa boleh menggunakan fasilitas sekolah dan wajib menjaga fasilitas tersebut agar tidak rusak.',
+        explanation: 'Sila kelima mengajarkan keadilan sosial. Artinya, kita harus menghargai hak orang lain, melaksanakan kewajiban, dan tidak bersikap pilih kasih.',
+        closingNote: 'Umpan balik: Tepat jika menjelaskan hubungan keadilan dengan keseimbangan hak dan kewajiban serta memberikan dua contoh penerapan.'
+      }
+    ];
+
+    // State aplikasi
+    let studentName = '';
+    let currentIndex = 0;
+    let userAnswers = Array(QUESTIONS.length).fill(null);
+    let checkedFlags = Array(QUESTIONS.length).fill(false);
+
+    // Elemen DOM
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    const startForm = document.getElementById('startForm');
+    const studentNameInput = document.getElementById('studentNameInput');
+    const nameWarning = document.getElementById('nameWarning');
+
+    const headerStudentBadge = document.getElementById('headerStudentBadge');
+    const headerStudentName = document.getElementById('headerStudentName');
+    const headerScoreBadge = document.getElementById('headerScoreBadge');
+    const headerScoreValue = document.getElementById('headerScoreValue');
+
+    const categoryLabel = document.getElementById('categoryLabel');
+    const progressCounter = document.getElementById('progressCounter');
+    const progressFill = document.getElementById('progressFill');
+    const questionNumberText = document.getElementById('questionNumberText');
+    const questionTypeText = document.getElementById('questionTypeText');
+    const questionPrompt = document.getElementById('questionPrompt');
+    const answerArea = document.getElementById('answerArea');
+    const feedbackBox = document.getElementById('feedbackBox');
+
+    const prevBtn = document.getElementById('prevBtn');
+    const checkBtn = document.getElementById('checkBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const finishBtn = document.getElementById('finishBtn');
+
+    const gridModal = document.getElementById('gridModal');
+    const openGridBtn = document.getElementById('openGridBtn');
+    const closeGridBtn = document.getElementById('closeGridBtn');
+    const gridButtonsBox = document.getElementById('gridButtonsBox');
+
+    function isAnswered(idx) {
+      const q = QUESTIONS[idx];
+      const ans = userAnswers[idx];
+      if (q.type === 'pg') return typeof ans === 'number';
+      if (q.type === 'pgk') return Array.isArray(ans) && ans.length > 0;
+      return typeof ans === 'string' && ans.trim().length > 0;
+    }
+
+    function evaluateAutoQuestion(idx) {
+      const q = QUESTIONS[idx];
+      const ans = userAnswers[idx];
+      if (q.type === 'pg') {
+        return ans === q.correctIndex;
+      }
+      if (q.type === 'pgk') {
+        if (!Array.isArray(ans)) return false;
+        const a = [...ans].sort((x, y) => x - y);
+        const b = [...q.correctIndices].sort((x, y) => x - y);
+        return a.length === b.length && a.every((val, i) => val === b[i]);
+      }
+      if (q.type === 'isian') {
+        if (typeof ans !== 'string') return false;
+        const clean = ans.trim().toLowerCase().replace(/\s+/g, ' ');
+        if (!clean) return false;
+        return q.acceptedAnswers.some(acc => clean === acc || clean.includes(acc));
+      }
+      return null;
+    }
+
+    function updateHeaderScore() {
+      let score = 0;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        if (QUESTIONS[i].type !== 'uraian' && evaluateAutoQuestion(i) === true) {
+          score++;
+        }
+      }
+      headerScoreValue.textContent = `${score}/35`;
+    }
+
+    function renderQuestion(idx) {
+      currentIndex = idx;
+      const q = QUESTIONS[idx];
+
+      categoryLabel.textContent = q.section;
+      progressCounter.textContent = `Soal ${q.id} dari ${QUESTIONS.length}`;
+      progressFill.style.width = `${(q.id / QUESTIONS.length) * 100}%`;
+
+      questionNumberText.textContent = q.id;
+      if (q.type === 'pg') questionTypeText.textContent = 'Pilihan Ganda';
+      else if (q.type === 'pgk') questionTypeText.textContent = 'Pilihan Ganda Kompleks';
+      else if (q.type === 'isian') questionTypeText.textContent = 'Isian Singkat';
+      else questionTypeText.textContent = 'Soal Uraian';
+
+      questionPrompt.textContent = q.prompt;
+      answerArea.innerHTML = '';
+
+      if (q.type === 'pg') {
+        q.options.forEach((optText, optIdx) => {
+          const selected = userAnswers[idx] === optIdx;
+          const label = document.createElement('label');
+          label.className = `flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl border-2 cursor-pointer transition ${
+            selected ? 'border-blue-600 bg-blue-50/80' : 'border-slate-200 hover:border-blue-300 hover:bg-slate-50'
+          }`;
+
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = `pg_${q.id}`;
+          radio.checked = selected;
+          radio.className = 'w-4 h-4 accent-blue-600';
+          radio.addEventListener('change', () => {
+            userAnswers[idx] = optIdx;
+            updateHeaderScore();
+            renderQuestion(idx);
+          });
+
+          const span = document.createElement('span');
+          span.className = 'text-sm sm:text-base font-bold text-slate-800';
+          span.textContent = optText;
+
+          label.appendChild(radio);
+          label.appendChild(span);
+          answerArea.appendChild(label);
+        });
+      } else if (q.type === 'pgk') {
+        const currentSelected = Array.isArray(userAnswers[idx]) ? userAnswers[idx] : [];
+        q.options.forEach((optText, optIdx) => {
+          const isChecked = currentSelected.includes(optIdx);
+          const label = document.createElement('label');
+          label.className = `flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl border-2 cursor-pointer transition ${
+            isChecked ? 'border-amber-500 bg-amber-50/70' : 'border-slate-200 hover:border-amber-300 hover:bg-slate-50'
+          }`;
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = isChecked;
+          checkbox.className = 'w-4 h-4 accent-amber-600 rounded';
+          checkbox.addEventListener('change', () => {
+            const prev = Array.isArray(userAnswers[idx]) ? [...userAnswers[idx]] : [];
+            if (checkbox.checked) {
+              if (!prev.includes(optIdx)) prev.push(optIdx);
+            } else {
+              const pos = prev.indexOf(optIdx);
+              if (pos !== -1) prev.splice(pos, 1);
+            }
+            userAnswers[idx] = prev;
+            updateHeaderScore();
+            renderQuestion(idx);
+          });
+
+          const span = document.createElement('span');
+          span.className = 'text-sm sm:text-base font-bold text-slate-800';
+          span.textContent = optText;
+
+          label.appendChild(checkbox);
+          label.appendChild(span);
+          answerArea.appendChild(label);
+        });
+      } else if (q.type === 'isian') {
+        const wrap = document.createElement('div');
+        const lbl = document.createElement('label');
+        lbl.className = 'block text-xs font-extrabold text-slate-600 mb-1.5';
+        lbl.textContent = 'Ketik jawaban singkatmu:';
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.value = typeof userAnswers[idx] === 'string' ? userAnswers[idx] : '';
+        input.placeholder = 'Tulis jawaban di sini...';
+        input.className = 'w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none text-sm sm:text-base font-bold text-slate-800';
+        input.addEventListener('input', (e) => {
+          userAnswers[idx] = e.target.value;
+          updateHeaderScore();
+        });
+
+        wrap.appendChild(lbl);
+        wrap.appendChild(input);
+        answerArea.appendChild(wrap);
+      } else if (q.type === 'uraian') {
+        const wrap = document.createElement('div');
+        const lbl = document.createElement('label');
+        lbl.className = 'block text-xs font-extrabold text-slate-600 mb-1.5';
+        lbl.textContent = 'Tuliskan jawaban uraianmu dengan jelas:';
+
+        const textarea = document.createElement('textarea');
+        textarea.rows = 4;
+        textarea.value = typeof userAnswers[idx] === 'string' ? userAnswers[idx] : '';
+        textarea.placeholder = 'Tulis jawaban dan alasanmu di sini...';
+        textarea.className = 'w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-purple-500 focus:outline-none text-sm sm:text-base font-semibold text-slate-800 custom-scroll';
+        textarea.addEventListener('input', (e) => {
+          userAnswers[idx] = e.target.value;
+        });
+
+        wrap.appendChild(lbl);
+        wrap.appendChild(textarea);
+        answerArea.appendChild(wrap);
+      }
+
+      renderFeedback(idx);
+
+      prevBtn.disabled = idx === 0;
+      if (idx === QUESTIONS.length - 1) {
+        nextBtn.classList.add('hidden');
+        finishBtn.classList.remove('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        finishBtn.classList.add('hidden');
+      }
+    }
+
+    function renderFeedback(idx) {
+      if (!checkedFlags[idx]) {
+        feedbackBox.classList.add('hidden');
+        feedbackBox.innerHTML = '';
+        return;
+      }
+
+      const q = QUESTIONS[idx];
+      feedbackBox.classList.remove('hidden');
+
+      if (q.type === 'uraian') {
+        feedbackBox.className = 'rounded-2xl p-4 sm:p-5 border mb-6 bg-purple-50 border-purple-200 text-slate-800 space-y-2.5';
+        feedbackBox.innerHTML = `
+          <div class="font-extrabold text-purple-900 text-sm sm:text-base">📝 Kunci Jawaban & Pembahasan Uraian</div>
+          <div class="bg-white rounded-xl p-3 border border-purple-100 text-xs sm:text-sm font-semibold whitespace-pre-line">${escapeHtml(q.keyDisplay)}</div>
+          <div class="text-xs sm:text-sm text-slate-700 font-semibold"><strong>Pembahasan:</strong> ${escapeHtml(q.explanation)}</div>
+          <div class="text-xs font-bold text-purple-900 bg-purple-100/80 px-3 py-2 rounded-xl">${escapeHtml(q.closingNote)}</div>
+        `;
+        return;
+      }
+
+      const ok = evaluateAutoQuestion(idx);
+      feedbackBox.className = ok
+        ? 'rounded-2xl p-4 sm:p-5 border mb-6 bg-emerald-50 border-emerald-200 text-slate-800 space-y-2.5'
+        : 'rounded-2xl p-4 sm:p-5 border mb-6 bg-rose-50 border-rose-200 text-slate-800 space-y-2.5';
+
+      const statusTitle = ok
+        ? '<div class="font-extrabold text-emerald-800 text-sm sm:text-base">✅ Jawaban Kamu Benar!</div>'
+        : '<div class="font-extrabold text-rose-800 text-sm sm:text-base">❌ Belum Tepat, Yuk Pelajari Pembahasannya!</div>';
+
+      let detailHtml = '';
+      if (q.type === 'pg' || q.type === 'pgk') {
+        const listItems = q.optionNotes.map(n => `<li class="text-xs sm:text-sm font-medium text-slate-700">${escapeHtml(n)}</li>`).join('');
+        detailHtml = `
+          <div class="text-xs sm:text-sm font-extrabold text-slate-900">Kunci Jawaban: <span class="text-blue-700">${escapeHtml(getCorrectDisplay(q))}</span></div>
+          <ul class="list-disc pl-5 space-y-1 bg-white/80 rounded-xl p-3 border border-slate-200/70">${listItems}</ul>
+        `;
+      } else {
+        detailHtml = `
+          <div class="text-xs sm:text-sm font-extrabold text-slate-900">Kunci Jawaban: <span class="text-blue-700">${escapeHtml(q.keyDisplay)}</span></div>
+          <div class="text-xs sm:text-sm font-semibold text-slate-700 bg-white/80 rounded-xl p-3 border border-slate-200/70">${escapeHtml(q.explanation)}</div>
+        `;
+      }
+
+      const noteClass = ok
+        ? 'text-xs font-extrabold text-emerald-900 bg-emerald-100 px-3 py-2 rounded-xl'
+        : 'text-xs font-extrabold text-rose-900 bg-rose-100 px-3 py-2 rounded-xl';
+
+      feedbackBox.innerHTML = `
+        ${statusTitle}
+        ${detailHtml}
+        <div class="${noteClass}">${escapeHtml(q.closingNote)}</div>
+      `;
+    }
+
+    function getCorrectDisplay(q) {
+      if (q.type === 'pg') return q.options[q.correctIndex];
+      if (q.type === 'pgk') return q.correctIndices.map(i => q.options[i]).join(' • ');
+      return q.keyDisplay;
+    }
+
+    function formatUserAnswerText(q, ans) {
+      if (q.type === 'pg') {
+        return typeof ans === 'number' ? q.options[ans] : '(Belum dijawab)';
+      }
+      if (q.type === 'pgk') {
+        if (!Array.isArray(ans) || ans.length === 0) return '(Belum dijawab)';
+        return [...ans].sort((a, b) => a - b).map(i => q.options[i]).join(' • ');
+      }
+      return typeof ans === 'string' && ans.trim() ? ans.trim() : '(Belum dijawab)';
+    }
+
+    function openGridModal() {
+      gridButtonsBox.innerHTML = '';
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const answered = isAnswered(i);
+        const isCurrent = i === currentIndex;
+        btn.className = `h-10 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+          isCurrent
+            ? 'ring-2 ring-amber-400 bg-blue-700 text-white border-blue-700'
+            : answered
+              ? 'bg-blue-600 text-white border-blue-600 hover:bg-blue-700'
+              : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+        }`;
+        btn.textContent = i + 1;
+        btn.addEventListener('click', () => {
+          gridModal.classList.add('hidden');
+          renderQuestion(i);
+        });
+        gridButtonsBox.appendChild(btn);
+      }
+      gridModal.classList.remove('hidden');
+    }
+
+    function showResults() {
+      let autoCorrect = 0;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        if (QUESTIONS[i].type !== 'uraian' && evaluateAutoQuestion(i) === true) {
+          autoCorrect++;
+        }
+      }
+      const pct = Math.round((autoCorrect / 35) * 100);
+
+      document.getElementById('resultName').textContent = studentName;
+      document.getElementById('resultScorePoints').textContent = `${autoCorrect} / 35`;
+      document.getElementById('resultPercent').textContent = `${pct}%`;
+
+      let msg = 'Terus berlatih membaca soal dan pembahasannya agar makin paham!';
+      if (pct >= 85) msg = 'Luar biasa! Pemahamanmu tentang Pendidikan Pancasila sangat mantap!';
+      else if (pct >= 70) msg = 'Bagus sekali! Sedikit latihan lagi pasti makin sempurna!';
+      document.getElementById('resultMessage').textContent = msg;
+
+      const listEl = document.getElementById('fullSummaryList');
+      listEl.innerHTML = '';
+
+      QUESTIONS.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2';
+
+        let badgeHtml = '';
+        if (q.type === 'uraian') {
+          badgeHtml = '<span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 text-xs font-extrabold">📝 Uraian</span>';
+        } else if (evaluateAutoQuestion(idx)) {
+          badgeHtml = '<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✅ Benar</span>';
+        } else {
+          badgeHtml = '<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">❌ Kurang Tepat</span>';
+        }
+
+        const userText = formatUserAnswerText(q, userAnswers[idx]);
+        const keyText = getCorrectDisplay(q);
+
+        let notesBlock = '';
+        if (Array.isArray(q.optionNotes)) {
+          notesBlock = `<ul class="list-disc pl-5 text-xs text-slate-700 space-y-0.5 mt-1">${q.optionNotes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}</ul>`;
+        } else {
+          notesBlock = `<div class="text-xs text-slate-700 mt-1"><strong>Pembahasan:</strong> ${escapeHtml(q.explanation)}</div>`;
+        }
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-slate-500">Soal No. ${q.id} • ${escapeHtml(q.section)}</span>
+            ${badgeHtml}
+          </div>
+          <div class="text-sm font-extrabold text-slate-900 whitespace-pre-line">${escapeHtml(q.prompt)}</div>
+          <div class="bg-white rounded-xl p-3 border border-slate-200/80 text-xs space-y-1">
+            <div><strong class="text-slate-700">Jawabanmu:</strong> <span class="font-bold text-slate-900 whitespace-pre-line">${escapeHtml(userText)}</span></div>
+            <div><strong class="text-blue-700">Kunci Jawaban:</strong> <span class="font-bold text-slate-900 whitespace-pre-line">${escapeHtml(keyText)}</span></div>
+            ${notesBlock}
+          </div>
+          <div class="text-xs font-bold text-amber-900 bg-amber-100/80 px-3 py-2 rounded-xl">${escapeHtml(q.closingNote)}</div>
+        `;
+        listEl.appendChild(card);
+      });
+
+      quizScreen.classList.add('hidden');
+      resultScreen.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    // Event Listeners
+    startForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = studentNameInput.value.trim();
+      if (!val) {
+        nameWarning.classList.remove('hidden');
+        studentNameInput.focus();
+        return;
+      }
+      nameWarning.classList.add('hidden');
+      studentName = val;
+      headerStudentName.textContent = studentName;
+      headerStudentBadge.classList.remove('hidden');
+      headerStudentBadge.classList.add('sm:flex');
+      headerScoreBadge.classList.remove('hidden');
+      headerScoreBadge.classList.add('flex');
+
+      welcomeScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+
+      updateHeaderScore();
+      renderQuestion(0);
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) renderQuestion(currentIndex - 1);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentIndex < QUESTIONS.length - 1) renderQuestion(currentIndex + 1);
+    });
+
+    checkBtn.addEventListener('click', () => {
+      checkedFlags[currentIndex] = true;
+      renderFeedback(currentIndex);
+    });
+
+    finishBtn.addEventListener('click', showResults);
+
+    openGridBtn.addEventListener('click', openGridModal);
+    closeGridBtn.addEventListener('click', () => gridModal.classList.add('hidden'));
+    gridModal.addEventListener('click', (e) => {
+      if (e.target === gridModal) gridModal.classList.add('hidden');
+    });
+
+    document.getElementById('restartBtn').addEventListener('click', () => {
+      currentIndex = 0;
+      userAnswers = Array(QUESTIONS.length).fill(null);
+      checkedFlags = Array(QUESTIONS.length).fill(false);
+      resultScreen.classList.add('hidden');
+      quizScreen.classList.add('hidden');
+      welcomeScreen.classList.remove('hidden');
+      studentNameInput.value = '';
+      headerStudentBadge.classList.add('hidden');
+      headerStudentBadge.classList.remove('sm:flex');
+      headerScoreBadge.classList.add('hidden');
+      headerScoreBadge.classList.remove('flex');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
